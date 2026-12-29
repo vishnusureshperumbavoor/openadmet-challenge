@@ -1,0 +1,94 @@
+# OpenADMET x Phare Bio ADMET Blind Challenge — base config.
+#
+# Everything the released schema might call something different lives here, so
+# on Dec 15 you only edit this file (column names + file names), not the code.
+
+project:
+  name: openadmet-phare
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  work_dir: work
+  submission_dir: submission
+
+data:
+  # Filenames inside paths.raw_dir. Released 2026-12-15 on Hugging Face.
+  train_file: pharebio-challenge-TRAIN.csv
+  test_file: pharebio-challenge-TEST-BLINDED.csv
+
+  # Released headers.
+  id_column: Molecule_Name
+  smiles_column: SMILES
+
+  # Column in the released files for each endpoint. Update on Dec 15.
+  columns:
+    HLM_CLint: HLM_CLint
+    MDCK-MDR1_Papp: MDCK-MDR1_Papp
+    PPB_fu: PPB_fu
+    RPTEC_Cytotoxicity: RPTEC_Cytotoxicity
+    hERG_Inhibition: hERG_Inhibition      # only used to derive tiers for training
+    hERG_Tier: hERG_Tier
+
+  # Anything matching these is treated as unmodeled (censored / not determined).
+  # Censored training values are dropped for that endpoint, never imputed.
+  censored_tokens: ["ND", "NC", "N/A", "NA", "nan", "", ">", "<"]
+
+split:
+  method: taylor_butina          # matches the challenge's 70/30 cluster split
+  radius: 2
+  n_bits: 2048
+  similarity_cutoff: 0.35        # Tanimoto >= cutoff => same cluster
+  n_folds: 5
+  val_fraction: 0.30             # only used by scripts/train_final.py's holdout
+
+train:
+  task_type: regression
+  # Four regression endpoints for the ADME & RPTEC track.
+  regression_targets:
+    - HLM_CLint
+    - MDCK-MDR1_Papp
+    - PPB_fu
+    - RPTEC_Cytotoxicity
+  # Train on the same scale the track is scored on.
+  target_transform:
+    HLM_CLint: log10
+    MDCK-MDR1_Papp: log10
+    PPB_fu: log10
+    RPTEC_Cytotoxicity: identity
+  epochs: 120
+  batch_size: 64
+  ensemble_size: 5
+  message_hidden_dim: 300
+  depth: 3
+  dropout: 0.1
+  learning_rate: 0.001
+  patience: 20
+  # hERG has three integer classes; Chemprop needs the multiclass head for that.
+  # Switch to "classification" only if you binarise the target.
+  herg_task_type: multiclass
+
+herg:
+  # Tier thresholds from the challenge brief.
+  low_max: 30.0                  # < 30% => tier 0
+  high_min: 70.0                 # >= 70% => tier 2
+  # If the released file lacks hERG_Tier, derive it from hERG_Inhibition.
+  derive_from_inhibition: true
+
+submission:
+  # Regression-track file and columns; adjust to the published format.
+  regression_file: submission_regression.csv
+  classification_file: submission_herg.csv
+  # Final prediction columns (order matters). Set to the exact header names
+  # shown on the Submit tab once published.
+  regression_columns:
+    HLM_CLint: HLM_CLint
+    MDCK-MDR1_Papp: MDCK-MDR1_Papp
+    PPB_fu: PPB_fu
+    RPTEC_Cytotoxicity: RPTEC_Cytotoxicity
+  classification_column: hERG_Tier
+  # Hard validation rails.
+  clip:
+    PPB_fu: [0.0005, 1.0]        # fu is a fraction
+    RPTEC_Cytotoxicity: [0.0, 100.0]  # percent cell death

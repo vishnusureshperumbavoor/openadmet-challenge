@@ -1,0 +1,19 @@
+{
+  "name": "phare-training (other tab)",
+  "event": "OpenADMET x Phare Bio Blind Challenge",
+  "track": "both tracks",
+  "status": "submitted-scored",
+  "stage": "Remote Chemprop pipeline succeeded; user submitted blend + improved hERG. Live: regression #58/80 MA-RAE 0.74, hERG #81/90 MCC 0.35 (alias VSP Labs)",
+  "session_id": "ses_d3d0102d6ffeU5D8Z87p5iLSqi",
+  "run_id": "r_b0081076",
+  "owns": [
+    "work/*blend*",
+    "work/oof_*.csv",
+    "work/cv_both.json",
+    "submission/submission_regression_blend.csv",
+    "submission/submission_herg_improved.csv"
+  ],
+  "next": "Report live ranks once scored; then next iteration (censored-data modelling, MAE losses, stronger ensembles).",
+  "deadline": "2027-01-20 interim; 2027-03-02 final",
+  "notes": "Do not touch while user is submitting/scoring. Baseline submission_* files from Dec 17 remain as fallback records."
+}

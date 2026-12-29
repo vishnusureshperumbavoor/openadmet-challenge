@@ -1,0 +1,12 @@
+{
+  "name": "final-ppb (planned)",
+  "event": "FINAL-Bench LEADBOARD",
+  "track": "PPB board",
+  "status": "planned",
+  "stage": "Not started — deliberate side experiment only after Phare live scores are known",
+  "owns": [
+    "agent_dashboard/agents/final-ppb.json"
+  ],
+  "next": "Time-boxed one-board trial reusing SMILES->property pipeline; compare against baseline MAE 16.13 before submitting.",
+  "notes": "Keep Phare as main priority before the Jan 20 interim deadline."
+}

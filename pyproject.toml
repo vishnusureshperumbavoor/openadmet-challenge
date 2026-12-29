@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openadmet-challenge"
+version = "0.1.0"
+description = "Starter pipeline for the OpenADMET x Phare Bio ADMET blind challenge"
+requires-python = ">=3.11"
+dependencies = [
+    "chemprop>=2.0,<3.0",
+    "rdkit>=2023.9",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "PyYAML>=6.0",
+    "tqdm>=4.66",
+    "lightgbm>=4.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

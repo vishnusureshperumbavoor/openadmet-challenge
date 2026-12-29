@@ -1,0 +1,14 @@
+{
+  "name": "phare-main (this tab)",
+  "event": "OpenADMET x Phare Bio Blind Challenge",
+  "track": "coordinator / both tracks",
+  "status": "scored-monitoring",
+  "stage": "New Chemprop blend scored live: regression #58/80 MA-RAE 0.74; hERG #81/90 MCC 0.35 (alias VSP Labs, 2026-12-29 19:09/19:10 UTC)",
+  "session_id": "ses_d3cf751c5ffedIODwJKQ7XEdf1",
+  "owns": [
+    "agent_dashboard/**"
+  ],
+  "next": "When user reports scores are visible, refresh leaderboard here and record regression MA-RAE/rank + hERG MCC/rank. Do not resubmit during cooldown.",
+  "deadline": "2027-01-20 interim; 2027-03-02 final",
+  "notes": "Read-only coordinator. Do not stop or modify the other agent's artefacts."
+}

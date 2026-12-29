@@ -1,0 +1,13 @@
+data/raw/*
+data/processed/*
+work/
+submission/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!submission/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+.env
