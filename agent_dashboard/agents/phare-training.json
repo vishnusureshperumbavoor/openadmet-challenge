@@ -5,7 +5,7 @@
   "status": "submitted-scored",
   "stage": "Remote Chemprop pipeline succeeded; user submitted blend + improved hERG. Live: regression #58/80 MA-RAE 0.74, hERG #81/90 MCC 0.35 (alias VSP Labs)",
   "session_id": "ses_d3d0102d6ffeU5D8Z87p5iLSqi",
-  "run_id": "r_b0081076",
+  "run_id": "r_eb3ffa35 (embeddings MLP, discarded; instance paused again, resume returns a new machine_id)",
   "owns": [
     "work/*blend*",
     "work/oof_*.csv",

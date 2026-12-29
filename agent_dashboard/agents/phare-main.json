@@ -3,7 +3,7 @@
   "event": "OpenADMET x Phare Bio Blind Challenge",
   "track": "coordinator / both tracks",
   "status": "scored-monitoring",
-  "stage": "Live: regression #58/80 MA-RAE 0.74; hERG #81/90 MCC 0.35. CPU v2 candidate ready (work/submission_regression_v2.csv, nested macro 0.7329 vs 0.7413 blend); submit only after 12h cooldown from 2026-12-29 19:09 UTC",
+  "stage": "Live: regression #58/80 MA-RAE 0.74; hERG #81/90 MCC 0.35. v2 candidate ready (work/submission_regression_v2.csv, nested 0.7329). GPU tests done+discarded: censored EM/Tobit hurt HLM; MoLFormer-MLP macro 0.839, no blend gain. GPU paused again.",
   "session_id": "ses_d3cf751c5ffedIODwJKQ7XEdf1",
   "owns": [
     "agent_dashboard/**"
