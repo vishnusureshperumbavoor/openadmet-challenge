@@ -13,7 +13,7 @@
     "submission/submission_regression_blend.csv",
     "submission/submission_herg_improved.csv"
   ],
-  "next": "Report live ranks once scored; then next iteration (censored-data modelling, MAE losses, stronger ensembles).",
+  "next": "After v2 decision: resume paused L4 (640780) only when a GPU script is ready — censored/Tobit Chemprop variants or pretrained fine-tuning, then pause again after downloading outputs.",
   "deadline": "2027-01-20 interim; 2027-03-02 final",
   "notes": "Do not touch while user is submitting/scoring. Baseline submission_* files from Dec 17 remain as fallback records."
 }
