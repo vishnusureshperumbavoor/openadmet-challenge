@@ -78,6 +78,9 @@ RPTEC (0.90 → 0.88); HLM/MDCK were essentially flat live.
   GPU CV via `scripts/run_v3_gpu.py`): CV MA-RAE 0.758 vs v1 Chemprop 0.753;
   as an added blend component it did not beat the v2 blend (best ≈0.736 pooled
   vs v2 nested 0.733). Discarded without final training.
+- **MoLFormer-XL fine-tuning** (`scripts/finetune_molformer.py`, GPU):
+  multitask fine-tune CV macro-RAE 0.817; as a blend component ≈0 optimal
+  weight beyond v2. Discarded.
 
 ## Limitations
 
