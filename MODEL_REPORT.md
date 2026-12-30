@@ -81,6 +81,11 @@ RPTEC (0.90 → 0.88); HLM/MDCK were essentially flat live.
 - **MoLFormer-XL fine-tuning** (`scripts/finetune_molformer.py`, GPU):
   multitask fine-tune CV macro-RAE 0.817; as a blend component ≈0 optimal
   weight beyond v2. Discarded.
+- **External exact-assay transfer** (`scripts/transfer_cv.py`, GPU): joint
+  Chemprop training with decontaminated public TDC data (microsomal clearance,
+  Caco-2, plasma-protein binding; 3,105 external compounds after connectivity
+  InChIKey decontamination vs Phare train+test) gave CV macro-RAE 0.766 vs
+  0.753 for Phare-only Chemprop, and no blend gain beyond v2. Discarded.
 
 ## Limitations
 

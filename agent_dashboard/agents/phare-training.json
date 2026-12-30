@@ -3,7 +3,7 @@
   "event": "OpenADMET x Phare Bio Blind Challenge",
   "track": "both tracks",
   "status": "idle-gpu-paused",
-  "stage": "MoLFormer fine-tune CV done+discarded (macro 0.817; no blend gain beyond v2). Outputs downloaded; L4 container 644135 paused (user may delete). Best entry remains submitted v2 (#63/83, 0.73).",
+  "stage": "External-transfer Chemprop CV done+discarded (0.766 vs v1 0.753; 3,105 external compounds decontaminated; no blend gain beyond v2). Outputs downloaded; L4 VM 644179 paused (user may delete). Best entry remains submitted v2 (#63/83, 0.73).",
   "session_id": "ses_d3d0102d6ffeU5D8Z87p5iLSqi",
   "run_id": "r_fe8959d4",
   "owns": [
