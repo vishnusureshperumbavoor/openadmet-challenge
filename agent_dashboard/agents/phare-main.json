@@ -3,7 +3,7 @@
   "event": "OpenADMET x Phare Bio Blind Challenge",
   "track": "coordinator / both tracks",
   "status": "v2-scoring-pending",
-  "stage": "v2 regression submitted 2026-12-30, scoring pending (expected within ~2h). Before v2: regression #65/83 MA-RAE 0.74; hERG #90/99 MCC 0.35. v3 GPU config prepared (configs/v3.yaml), not launched. GPU instance was deleted by user; none running.",
+  "stage": "v2 regression submitted 2026-12-30, scoring pending (~1.5h left at last check). Repo pushed public: github.com/vishnusureshperumbavoor/openadmet-challenge (report link ready). v3 launch script prepared (scripts/run_v3_gpu.py), not launched. No GPU instance exists.",
   "session_id": "ses_d3cf751c5ffedIODwJKQ7XEdf1",
   "owns": [
     "agent_dashboard/**"
