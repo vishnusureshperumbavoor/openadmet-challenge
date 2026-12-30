@@ -52,8 +52,8 @@ up from 0.31).
 `scripts/v2_quick.py`: LightGBM with MAE (`regression_l1`) objective on the
 scored scale (logit-target variant selected for PPB_fu), 2 seeds × fold models;
 3-way grid blend with the Chemprop GNN and the v1 baseline (old-baseline weight
-selected as 0 for every endpoint); scored-space shrinkage calibration applied
-only where the nested estimate improved RAE (HLM, PPB).
+selected as 0 for every endpoint); scored-space calibration (scale toward the
+median) applied only where the nested estimate improved RAE (HLM, PPB).
 Nested-estimate macro-RAE **0.7329** (HLM 0.836, MDCK 0.703, PPB 0.551,
 RPTEC 0.842) vs 0.7413 for the v1 blend. hERG entry unchanged from v1.
 
