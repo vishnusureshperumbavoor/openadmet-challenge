@@ -2,8 +2,8 @@
   "name": "phare-main (this tab)",
   "event": "OpenADMET x Phare Bio Blind Challenge",
   "track": "coordinator / both tracks",
-  "status": "v2-scoring-pending",
-  "stage": "v2 regression submitted 2026-12-30, scoring pending (~1.5h left at last check). Repo pushed public: github.com/vishnusureshperumbavoor/openadmet-challenge (report link ready). v3 launch script prepared (scripts/run_v3_gpu.py), not launched. No GPU instance exists.",
+  "status": "v2-scored",
+  "stage": "v2 scored: regression #63/83 MA-RAE 0.73 (HLM #65/0.81, MDCK #62/0.71, PPB #62/0.53, RPTEC #72/0.88); hERG unchanged #90/99 MCC 0.35. Repo public + report pushed. v3 GPU script ready but no L4/A30 free at last poll (2026-12-30 17:11 UTC); no GPU instance exists.",
   "session_id": "ses_d3cf751c5ffedIODwJKQ7XEdf1",
   "owns": [
     "agent_dashboard/**"
