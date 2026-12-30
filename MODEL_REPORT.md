@@ -74,6 +74,10 @@ RPTEC (0.90 → 0.88); HLM/MDCK were essentially flat live.
   HLM/MDCK/PPB and no gain beyond v2 for RPTEC. Discarded.
 - **Scored-space (geometric) blending** of the v1 predictions: pooled macro
   0.744 vs 0.741 for the tuned linear blend. Not used.
+- **Chemprop v3 variant** (`configs/v3.yaml`: hidden 512, depth 4, 150 epochs,
+  GPU CV via `scripts/run_v3_gpu.py`): CV MA-RAE 0.758 vs v1 Chemprop 0.753;
+  as an added blend component it did not beat the v2 blend (best ≈0.736 pooled
+  vs v2 nested 0.733). Discarded without final training.
 
 ## Limitations
 
