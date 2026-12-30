@@ -48,7 +48,7 @@ Live results for v1 (checked 2026-12-30): regression MA-RAE **0.74**
 PPB #57/0.55, RPTEC #71/0.90); hERG MCC **0.35** (#90/99 at that check,
 up from 0.31).
 
-### v2 (submitted 2026-12-30, scoring pending at time of writing)
+### v2 (submitted 2026-12-30, scored)
 `scripts/v2_quick.py`: LightGBM with MAE (`regression_l1`) objective on the
 scored scale (logit-target variant selected for PPB_fu), 2 seeds × fold models;
 3-way grid blend with the Chemprop GNN and the v1 baseline (old-baseline weight
@@ -56,6 +56,11 @@ selected as 0 for every endpoint); scored-space calibration (scale toward the
 median) applied only where the nested estimate improved RAE (HLM, PPB).
 Nested-estimate macro-RAE **0.7329** (HLM 0.836, MDCK 0.703, PPB 0.551,
 RPTEC 0.842) vs 0.7413 for the v1 blend. hERG entry unchanged from v1.
+
+Live result (checked 2026-12-30 17:10 UTC): regression MA-RAE **0.73**,
+rank **#63/83** (per-endpoint: HLM #65/0.81, MDCK #62/0.71, PPB #62/0.53,
+RPTEC #72/0.88). Improvement vs v1 came mainly from PPB (0.55 → 0.53) and
+RPTEC (0.90 → 0.88); HLM/MDCK were essentially flat live.
 
 ## Discarded experiments (not submitted)
 
