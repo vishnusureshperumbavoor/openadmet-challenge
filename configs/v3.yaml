@@ -1,0 +1,77 @@
+project:
+  name: openadmet-phare
+  seed: 42
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  work_dir: work
+  submission_dir: submission
+data:
+  train_file: pharebio-challenge-TRAIN.csv
+  test_file: pharebio-challenge-TEST-BLINDED.csv
+  id_column: Molecule_Name
+  smiles_column: SMILES
+  columns:
+    HLM_CLint: HLM_CLint
+    MDCK-MDR1_Papp: MDCK-MDR1_Papp
+    PPB_fu: PPB_fu
+    RPTEC_Cytotoxicity: RPTEC_Cytotoxicity
+    hERG_Inhibition: hERG_Inhibition
+    hERG_Tier: hERG_Tier
+  censored_tokens:
+  - ND
+  - NC
+  - N/A
+  - NA
+  - nan
+  - ''
+  - '>'
+  - <
+split:
+  method: taylor_butina
+  radius: 2
+  n_bits: 2048
+  similarity_cutoff: 0.35
+  n_folds: 5
+  val_fraction: 0.3
+train:
+  task_type: regression
+  regression_targets:
+  - HLM_CLint
+  - MDCK-MDR1_Papp
+  - PPB_fu
+  - RPTEC_Cytotoxicity
+  target_transform:
+    HLM_CLint: log10
+    MDCK-MDR1_Papp: log10
+    PPB_fu: log10
+    RPTEC_Cytotoxicity: identity
+  epochs: 150
+  batch_size: 32
+  ensemble_size: 1
+  message_hidden_dim: 512
+  depth: 4
+  dropout: 0.15
+  learning_rate: 0.001
+  patience: 20
+  herg_task_type: multiclass
+herg:
+  low_max: 30.0
+  high_min: 70.0
+  derive_from_inhibition: true
+submission:
+  regression_file: submission_regression.csv
+  classification_file: submission_herg.csv
+  regression_columns:
+    HLM_CLint: HLM_CLint
+    MDCK-MDR1_Papp: MDCK-MDR1_Papp
+    PPB_fu: PPB_fu
+    RPTEC_Cytotoxicity: RPTEC_Cytotoxicity
+  classification_column: hERG_Tier
+  clip:
+    PPB_fu:
+    - 0.0005
+    - 1.0
+    RPTEC_Cytotoxicity:
+    - 0.0
+    - 100.0
