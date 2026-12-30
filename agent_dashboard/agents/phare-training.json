@@ -2,10 +2,10 @@
   "name": "phare-training (other tab)",
   "event": "OpenADMET x Phare Bio Blind Challenge",
   "track": "both tracks",
-  "status": "submitted-scored",
-  "stage": "Remote Chemprop pipeline succeeded; user submitted blend + improved hERG. Live: regression #58/80 MA-RAE 0.74, hERG #81/90 MCC 0.35 (alias VSP Labs)",
+  "status": "v3-cv-running",
+  "stage": "v3 Chemprop variant CV running on fresh L4 (run r_049fd6fb, machine 643986): hidden512/depth4/150ep vs v1 CV 0.753. Download outputs then pause/delete instance.",
   "session_id": "ses_d3d0102d6ffeU5D8Z87p5iLSqi",
-  "run_id": "r_eb3ffa35 (embeddings MLP, discarded; instance paused again, resume returns a new machine_id)",
+  "run_id": "r_049fd6fb",
   "owns": [
     "work/*blend*",
     "work/oof_*.csv",
